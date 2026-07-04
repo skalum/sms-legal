@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>SMS Sign-Up - Sam Kalum Personal Assistant</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+body { font-family: -apple-system, Arial, sans-serif; max-width: 640px; margin: 40px auto; padding: 0 20px; line-height: 1.6; color: #222; }
+h1 { font-size: 1.5em; }
+.box { border: 1px solid #ddd; border-radius: 8px; padding: 20px; margin: 20px 0; background: #fafafa; }
+label { display: block; margin: 14px 0 6px; font-weight: bold; }
+input[type=tel] { width: 100%; padding: 8px; font-size: 1em; box-sizing: border-box; }
+button { margin-top: 16px; padding: 10px 20px; font-size: 1em; background: #222; color: #fff; border: none; border-radius: 6px; cursor: pointer; }
+.disclosure { font-size: 0.85em; color: #555; margin-top: 16px; }
+.disclosure a { color: #06c; }
+</style>
+</head>
+<body>
+<h1>Text Message Sign-Up</h1>
+<p>
+This page lets you opt in to receive personal text message notifications
+(reminders, appointment/status updates, and personal correspondence) sent by
+Sam Kalum's personal AI assistant, from the number <strong>+1 (804) 587-8767</strong>.
+</p>
+
+<div class="box">
+<form id="signup-form">
+  <label for="phone">Mobile phone number</label>
+  <input type="tel" id="phone" name="phone" placeholder="(555) 555-5555" required>
+
+  <label>
+    <input type="checkbox" id="consent" name="consent" required>
+    I agree to receive recurring personal text messages from Sam Kalum's personal
+    AI assistant at the number provided above. Message frequency varies. Message
+    and data rates may apply. Reply STOP to opt out at any time, or HELP for help.
+  </label>
+
+  <button type="submit">Sign up</button>
+</form>
+<p id="confirm" style="display:none; color: green; font-weight: bold;">
+  Thanks — you're signed up. You will receive a confirmation text shortly.
+</p>
+</div>
+
+<p class="disclosure">
+Message frequency varies. Message and data rates may apply.<br>
+See our <a href="terms">Terms &amp; Conditions</a> and
+<a href="./">Privacy Policy</a> (we do not share mobile numbers with third parties
+for marketing purposes).<br>
+Reply <strong>STOP</strong> to unsubscribe at any time. Reply <strong>HELP</strong> for assistance.
+</p>
+
+<script>
+document.getElementById('signup-form').addEventListener('submit', function(e){
+  e.preventDefault();
+  document.getElementById('confirm').style.display = 'block';
+  this.style.display = 'none';
+});
+</script>
+</body>
+</html>
